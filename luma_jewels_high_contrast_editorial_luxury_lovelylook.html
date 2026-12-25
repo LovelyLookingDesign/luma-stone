@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0E14" />
+  <!-- Google Fonts: скульптурный Viaoda Libre с характером, Cormorant Garamond и строгий Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Viaoda+Libre&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0E14',
+            ink: '#11151D',
+            obsidian: '#161B25',
+            limestone: '#F3EFE8',
+            parchment: '#181D27',
+            garnet: '#A81B36',
+            garnetHover: '#861329',
+            stoneMuted: '#9A968E',
+            mist: '#B8B5AE',
+          },
+          fontFamily: {
+            display: ['"Viaoda Libre"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. ЖУРНАЛЬНАЯ БАЗА В ГЛУБОКИХ ТЁМНЫХ ОТТЕНКАХ
+    ========================================================================= */
+    :root {
+      --bg-dark: #0B0E14;
+      --bg-surface: #11151D;
+      --accent-garnet: #A81B36;
+      --aura-accent: #A81B36;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0B0E14;
+      color: #F3EFE8;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0B0E14;
+      color: #F3EFE8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Тёмная галерейная поверхность для чередования с обсидианом */
+    .bg-gallery-stone {
+      background-color: #10141C;
+      background-image:
+        radial-gradient(at 50% 0%, rgba(168, 27, 54, 0.08) 0%, transparent 52%),
+        radial-gradient(at 85% 95%, rgba(255, 255, 255, 0.03) 0%, transparent 55%);
+    }
+
+    /* Редакционный индекс секции (01 / OPENING NOTE —) */
+    .editorial-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .editorial-index::after {
+      content: '';
+      display: inline-block;
+      width: 44px;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.45;
+    }
+
+    /* Крупные журнальные заголовки с характером (Viaoda Libre) */
+    .display-editorial {
+      font-family: 'Viaoda Libre', 'Cormorant Garamond', Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.98;
+      font-weight: 400;
+    }
+
+    /* Строгие архитектурные кнопки (без лишних скруглений) */
+    .btn-garnet {
+      background-color: #A81B36;
+      color: #F3EFE8;
+      border: 1px solid #A81B36;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-garnet:hover {
+      background-color: #861329;
+      border-color: #861329;
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: #0B0E14;
+      border: 1px solid rgba(11, 14, 20, 0.55);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-outline-dark:hover {
+      background-color: #0B0E14;
+      color: #F3EFE8;
+      border-color: #0B0E14;
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #F3EFE8;
+      border: 1px solid rgba(243, 239, 232, 0.45);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-outline-light:hover {
+      background-color: #F3EFE8;
+      color: #0B0E14;
+      border-color: #F3EFE8;
+    }
+
+    /* Тонкое подчеркивание текстовых ссылок */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(243, 239, 232, 0.45);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .link-underline:hover {
+      border-bottom-color: #A81B36;
+      color: #FFFFFF;
+    }
+
+    /* Фотографии украшений в единой журнальной тональности */
+    .editorial-photo {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .group:hover .editorial-photo {
+      transform: scale(1.04);
+    }
+
+    /* Симметричная тёмная виньетка Hero для идеальной читаемости текста по центру */
+    .hero-photo-blend {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(11, 14, 20, 0.72) 0%, rgba(11, 14, 20, 0.52) 48%, rgba(11, 14, 20, 0.92) 100%),
+        linear-gradient(180deg, rgba(11, 14, 20, 0.72) 0%, rgba(11, 14, 20, 0.25) 35%, rgba(11, 14, 20, 0.35) 68%, #0B0E14 100%);
+    }
+
+    /* Плавный переход для фото в секции Ателье / Аура минералов */
+    .atelier-photo-blend {
+      background:
+        linear-gradient(270deg, #0B0E14 0%, rgba(11, 14, 20, 0.72) 22%, transparent 58%),
+        linear-gradient(180deg, rgba(11, 14, 20, 0.45) 0%, transparent 25%, transparent 75%, rgba(11, 14, 20, 0.75) 100%);
+    }
+
+    /* Строгий ползунок для гида по размерам на тёмном фоне */
+    input[type="range"].atelier-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 1px;
+      background: rgba(243, 239, 232, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].atelier-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 0px;
+      background: #F3EFE8;
+      border: 2px solid #0B0E14;
+      box-shadow: 0 0 0 1px #F3EFE8;
+      cursor: grab;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].atelier-range::-webkit-slider-thumb:hover {
+      background: #A81B36;
+      box-shadow: 0 0 0 1px #A81B36;
+    }
+    input[type="range"].atelier-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 0px;
+      background: #F3EFE8;
+      border: 2px solid #0B0E14;
+      box-shadow: 0 0 0 1px #F3EFE8;
+      cursor: grab;
+    }
+
+    /* Плавные появления и переходы */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-swap {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .fade-swap.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .overlay-fade {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .overlay-fade.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-slide {
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-slide.is-open {
+      transform: translateX(0);
+    }
+
+    .modal-pop {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+      pointer-events: none;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-pop.is-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="selection:bg-garnet selection:text-limestone">
+
+  <!-- =======================================================================
+       ВЕРХНЯЯ ДЕМО-ПОЛОСА ПОРТФОЛИО LOVELYLOOK
+  ======================================================================= -->
+  <div class="relative z-50 bg-[#07090D] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-center text-center">
+      <p class="text-[10px] tracking-[0.22em] uppercase text-mist/80 font-normal">
+        Демонстрационный концепт <span class="mx-2 text-garnet">•</span> Портфолио LovelyLook
+      </p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. ШАПКА (ПРОЗРАЧНАЯ ПОВЕРХ HERO, ЧЁТКАЯ АРХИТЕКТУРА)
+  ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-midnight/85 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 py-4 flex items-center justify-between gap-4">
+      <!-- Мобильный бургер -->
+      <button
+        id="mobileMenuOpenBtn"
+        aria-label="Открыть меню"
+        class="lg:hidden w-9 h-9 border border-white/25 flex items-center justify-center text-limestone hover:border-white transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+      </button>
+
+      <!-- Логотип -->
+      <a href="#hero" class="font-display text-xl sm:text-2xl tracking-[0.16em] text-limestone uppercase select-none">
+        LUMA &amp; STONE
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-10 text-[11px] uppercase tracking-[0.2em] text-mist font-normal">
+        <a href="#collection" class="hover:text-limestone transition-colors">Коллекция</a>
+        <a href="#aura" class="hover:text-limestone transition-colors">Аура камней</a>
+        <a href="#size-guide" class="hover:text-limestone transition-colors">Гид по размерам</a>
+        <a href="#care" class="hover:text-limestone transition-colors">Мастерство</a>
+      </nav>
+
+      <!-- Прямоугольная кнопка-рамка «ШКАТУЛКА» -->
+      <button
+        id="openCartBtn"
+        class="inline-flex items-center gap-3 px-4 sm:px-5 py-2 btn-outline-light text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-normal cursor-pointer"
+      >
+        <span>Шкатулка</span>
+        <span id="cartCountBadge" class="text-garnet font-semibold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div id="mobileMenuBackdrop" class="overlay-fade fixed inset-0 bg-black/75 backdrop-blur-xs z-50 lg:hidden"></div>
+  <aside id="mobileMenuPanel" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-midnight border-r border-white/10 z-50 p-7 flex flex-col justify-between -translate-x-full transition-transform duration-300 lg:hidden">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <span class="font-serif text-xl tracking-[0.16em] text-limestone uppercase">LUMA &amp; STONE</span>
+        <button id="mobileMenuCloseBtn" aria-label="Закрыть меню" class="w-8 h-8 border border-white/25 flex items-center justify-center text-limestone cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-5 mt-8">
+        <a href="#collection" class="mobile-nav-link font-serif text-3xl uppercase tracking-wide text-limestone hover:text-garnet">Коллекция</a>
+        <a href="#aura" class="mobile-nav-link font-serif text-3xl uppercase tracking-wide text-limestone hover:text-garnet">Аура камней</a>
+        <a href="#size-guide" class="mobile-nav-link font-serif text-3xl uppercase tracking-wide text-limestone hover:text-garnet">Гид по размерам</a>
+        <a href="#care" class="mobile-nav-link font-serif text-3xl uppercase tracking-wide text-limestone hover:text-garnet">Мастерство</a>
+      </nav>
+    </div>
+    <p class="text-[10px] uppercase tracking-[0.18em] text-mist/70 border-t border-white/10 pt-4">
+      Демо-концепт • LovelyLook
+    </p>
+  </aside>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (ГЛУБОКИЙ ОБСИДИАН + ЦЕНТРАЛЬНЫЙ АЛЫЙ ЗАГОЛОВОК)
+    ===================================================================== -->
+    <section id="hero" class="relative min-h-[90vh] bg-midnight overflow-hidden flex flex-col justify-between">
+      <!-- Атмосферное крупное фото на фоне с глубокой виньеткой -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1600&q=85"
+          alt="Авторские украшения Luma Jewels из натуральных камней и серебра"
+          onerror="this.src='https://placehold.co/1600x1000/0B0E14/A81B36?text=LUMA+JEWELS'"
+          class="w-full h-full object-cover object-center opacity-70 scale-[1.02]"
+        />
+        <div class="absolute inset-0 hero-photo-blend"></div>
+      </div>
+
+      <!-- Контент первого экрана строго по центру -->
+      <div class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pt-20 sm:pt-28 pb-12 flex-1 flex flex-col items-center justify-center text-center">
+        <div class="max-w-3xl space-y-6 flex flex-col items-center">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-mist/90">
+            Ювелирная мастерская / Luma Jewels — 2026
+          </p>
+
+          <h1 class="display-editorial text-[48px] sm:text-[72px] lg:text-[90px] text-garnet drop-shadow-[0_10px_32px_rgba(0,0,0,0.75)]">
+            Свет,
+            <br />
+            застывший
+            <br />
+            в камне.
+          </h1>
+
+          <p class="font-serif italic text-xl sm:text-2xl text-limestone/90 leading-snug max-w-lg font-normal">
+            Авторские украшения из серебра 925 пробы и природных минералов, созданные вручную.
+          </p>
+
+          <div class="pt-4 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+            <a
+              href="#collection"
+              class="btn-garnet inline-flex items-center justify-center px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium"
+            >
+              Смотреть коллекцию
+            </a>
+            <a
+              href="#aura"
+              class="link-underline text-[11px] uppercase tracking-[0.22em] text-limestone/90"
+            >
+              Подобрать камень
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижний редакционный маркер по центру -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pb-8 flex justify-center">
+        <span class="editorial-index text-mist/75">01 / Вступление</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. КАТАЛОГ «THE DAILY RITUAL» (ТЁМНАЯ ГАЛЕРЕЯ #10141C)
+    ===================================================================== -->
+    <section id="collection" class="bg-gallery-stone text-limestone py-20 sm:py-28 px-4 sm:px-8 border-t border-white/10 scroll-mt-16">
+      <div class="max-w-7xl mx-auto">
+        <!-- Заголовочная строка -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-white/10 reveal">
+          <div class="lg:col-span-4">
+            <span class="editorial-index text-mist/75">02 / Коллекция</span>
+          </div>
+          <div class="lg:col-span-8">
+            <h2 class="display-editorial text-4xl sm:text-5xl lg:text-[62px] text-limestone">
+              Шесть историй в серебре.
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-mist mt-3">
+              Тихие украшения с живым внутренним светом — в наличии и под заказ.
+            </p>
+          </div>
+        </div>
+
+        <!-- Строгие фильтры категорий -->
+        <div id="catalogFilters" class="flex flex-wrap items-center gap-x-7 gap-y-3 py-8 border-b border-white/10 reveal">
+          <button data-filter="all" class="filter-pill active text-[11px] uppercase tracking-[0.2em] text-limestone font-medium border-b border-garnet pb-1.5 transition-all cursor-pointer">
+            Все модели
+          </button>
+          <button data-filter="ring" class="filter-pill text-[11px] uppercase tracking-[0.2em] text-mist/65 hover:text-limestone pb-1.5 border-b border-transparent transition-all cursor-pointer">
+            Кольца
+          </button>
+          <button data-filter="pendant" class="filter-pill text-[11px] uppercase tracking-[0.2em] text-mist/65 hover:text-limestone pb-1.5 border-b border-transparent transition-all cursor-pointer">
+            Подвески
+          </button>
+          <button data-filter="earrings" class="filter-pill text-[11px] uppercase tracking-[0.2em] text-mist/65 hover:text-limestone pb-1.5 border-b border-transparent transition-all cursor-pointer">
+            Серьги
+          </button>
+          <button data-filter="instock" class="filter-pill text-[11px] uppercase tracking-[0.2em] text-mist/65 hover:text-limestone pb-1.5 border-b border-transparent transition-all cursor-pointer">
+            В наличии
+          </button>
+        </div>
+
+        <!-- Сетка карточек каталога -->
+        <div id="catalogGrid" class="fade-swap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16 pt-12"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ИНТЕРАКТИВ №1 — «АУРА МИНЕРАЛОВ» (ТЁМНОЕ АТЕЛЬЕ #0B0E14)
+    ===================================================================== -->
+    <section id="aura" class="bg-midnight text-limestone relative overflow-hidden scroll-mt-16">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Левая часть: Атмосферное фото рекомендованного камня/украшения -->
+        <div class="lg:col-span-6 relative min-h-[380px] lg:min-h-[620px] overflow-hidden">
+          <img
+            id="auraHeroImg"
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85"
+            alt="Рекомендованное украшение по выбранному минералу"
+            onerror="this.src='https://placehold.co/900x1000/12151C/A81B36?text=LUMA+ATELIER'"
+            class="w-full h-full object-cover transition-all duration-700"
+          />
+          <div class="absolute inset-0 atelier-photo-blend pointer-events-none"></div>
+
+          <!-- Мягкий локальный отсвет выбранного минерала в углу фото -->
+          <div
+            id="auraAmbientDot"
+            class="absolute bottom-8 left-8 px-4 py-2 bg-midnight/85 border border-white/15 text-[10px] uppercase tracking-[0.22em] text-limestone flex items-center gap-2.5"
+          >
+            <span id="auraColorSwatch" class="w-2.5 h-2.5 rounded-full" style="background: #9B7EDE;"></span>
+            <span id="auraOriginLabel">Минас-Жерайс, Бразилия</span>
+          </div>
+        </div>
+
+        <!-- Правая часть: Типографика ателье, выбор минерала и рекомендация -->
+        <div class="lg:col-span-6 px-6 sm:px-10 lg:px-14 py-16 lg:py-24 flex flex-col justify-center space-y-8 reveal">
+          <span class="editorial-index text-mist/80">03 / Аура минералов</span>
+
+          <div>
+            <h2 id="auraHeadline" class="display-editorial text-4xl sm:text-5xl lg:text-[58px] text-garnet transition-colors duration-500">
+              Создано вручную.
+              <br />
+              Носится близко.
+            </h2>
+            <p class="font-serif text-lg sm:text-xl text-limestone/85 mt-4 leading-relaxed">
+              Выберите натуральный минерал — каждый камень несёт свой оттенок, характер и историю.
+            </p>
+          </div>
+
+          <!-- Горизонтальная нумерованная шкала минералов (01 АМЕТИСТ — 02 КВАРЦ — ...) -->
+          <div id="mineralDropsGrid" class="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 border-y border-white/15 py-5"></div>
+
+          <!-- Динамический блок описания камня и рекомендованного украшения -->
+          <div id="auraDetailBox" class="fade-swap space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ИНТЕРАКТИВ №2 — «УМНЫЙ ГИД ПО РАЗМЕРАМ» (ТЁМНАЯ ГАЛЕРЕЯ #10141C)
+    ===================================================================== -->
+    <section id="size-guide" class="bg-gallery-stone text-limestone py-20 sm:py-28 px-4 sm:px-8 border-t border-white/10 scroll-mt-16">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10 reveal">
+          <div>
+            <span class="editorial-index text-mist/75">04 / Гид ателье</span>
+            <h2 class="display-editorial text-4xl sm:text-5xl lg:text-[56px] text-limestone mt-4">
+              Точная посадка.
+            </h2>
+          </div>
+
+          <!-- Архитектурные переключатели вкладок -->
+          <div class="inline-flex border border-white/25 self-start md:self-auto">
+            <button
+              id="tabChainBtn"
+              type="button"
+              class="px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium bg-limestone text-midnight transition-all cursor-pointer"
+            >
+              Длина цепочки
+            </button>
+            <button
+              id="tabRingBtn"
+              type="button"
+              class="px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-normal bg-transparent text-limestone hover:bg-white/5 transition-all cursor-pointer"
+            >
+              Размер кольца
+            </button>
+          </div>
+        </div>
+
+        <!-- Вкладка 1: Длина цепочки + графичный светлый SVG-силуэт -->
+        <div id="panelChain" class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center pt-12 reveal">
+          <div class="md:col-span-5 flex justify-center">
+            <div class="w-full max-w-[310px] border border-white/15 bg-midnight p-7 flex flex-col items-center">
+              <svg viewBox="0 0 260 300" class="w-full h-auto" fill="none" aria-label="Силуэт посадки цепочки">
+                <!-- Контур шеи и плеч -->
+                <path
+                  d="M95 28 C95 56, 102 74, 100 94 C98 112, 82 122, 42 138 C24 146, 18 164, 16 196 L16 286 L244 286 L244 196 C242 164, 236 146, 218 138 C178 122, 162 112, 160 94 C158 74, 165 56, 165 28"
+                  stroke="#F3EFE8"
+                  stroke-opacity="0.32"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M66 154 Q102 162 124 152 M194 154 Q158 162 136 152"
+                  stroke="#F3EFE8"
+                  stroke-opacity="0.2"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M52 204 Q130 250 208 204"
+                  stroke="#F3EFE8"
+                  stroke-opacity="0.14"
+                  stroke-width="1"
+                  stroke-dasharray="4 4"
+                />
+
+                <!-- Анимированная цепочка -->
+                <path
+                  id="svgChainPath"
+                  d="M98 110 Q130 182 162 110"
+                  stroke="#F3EFE8"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  style="transition: d 0.25s ease;"
+                />
+
+                <!-- Кулон с гранатовым акцентом -->
+                <g id="svgPendantGroup" transform="translate(130, 151)" style="transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);">
+                  <circle cx="0" cy="-6" r="2" stroke="#F3EFE8" stroke-width="1" />
+                  <path
+                    d="M0 -4 C4.5 2, 6.5 8, 0 13 C-6.5 8, -4.5 2, 0 -4 Z"
+                    fill="#A81B36"
+                    stroke="#F3EFE8"
+                    stroke-width="0.8"
+                  />
+                </g>
+              </svg>
+              <span id="chainVisualTag" class="mt-4 text-[10px] tracking-[0.22em] uppercase text-limestone border-t border-white/10 pt-3 w-full text-center">
+                Классика · 45 см
+              </span>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-7">
+            <div>
+              <div class="flex items-baseline justify-between border-b border-white/15 pb-3">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-mist/75">Выбранная длина</span>
+                <span id="chainLengthValue" class="font-display text-4xl sm:text-5xl text-limestone">45 см</span>
+              </div>
+              <p id="chainStyleTitle" class="font-serif italic text-2xl sm:text-3xl text-garnet mt-4">
+                Классика — изящно чуть ниже ключиц
+              </p>
+              <p id="chainStyleDesc" class="text-sm text-mist/85 mt-2.5 leading-relaxed font-light">
+                Универсальная длина, которая гармонично смотрится и с открытым вырезом, и поверх тонкого трикотажа.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <input
+                id="chainSlider"
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="2"
+                aria-label="Выбор длины цепочки"
+                class="atelier-range"
+              />
+              <div class="flex justify-between text-[11px] uppercase tracking-[0.12em] text-mist/70 px-0.5">
+                <button type="button" data-chain-idx="0" class="chain-mark hover:text-limestone cursor-pointer">38 см</button>
+                <button type="button" data-chain-idx="1" class="chain-mark hover:text-limestone cursor-pointer">42 см</button>
+                <button type="button" data-chain-idx="2" class="chain-mark hover:text-limestone cursor-pointer">45 см</button>
+                <button type="button" data-chain-idx="3" class="chain-mark hover:text-limestone cursor-pointer">50 см</button>
+                <button type="button" data-chain-idx="4" class="chain-mark hover:text-limestone cursor-pointer">55 см</button>
+              </div>
+            </div>
+
+            <div class="border-l-2 border-garnet pl-4 py-1 text-xs text-mist/80 leading-relaxed font-light">
+              Заметка мастера: для многослойного образа сочетайте чокер <strong class="text-limestone font-medium">38–42 см</strong> с подвеской <strong class="text-limestone font-medium">50 см</strong> — кристаллы лягут каскадом и не будут перекрываться.
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладка 2: Размер кольца -->
+        <div id="panelRing" class="hidden grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center pt-12">
+          <div class="md:col-span-5 flex justify-center">
+            <div class="w-full max-w-[310px] border border-white/15 bg-midnight p-8 flex flex-col items-center text-center">
+              <div class="w-40 h-40 flex items-center justify-center">
+                <div
+                  id="ringPreviewCircle"
+                  class="rounded-full border-[2px] border-limestone/80 flex items-center justify-center transition-all duration-300"
+                  style="width: 108px; height: 108px;"
+                >
+                  <div class="text-center">
+                    <span class="block text-[9px] uppercase tracking-[0.2em] text-mist/70">Размер RU</span>
+                    <span id="ringSizeBig" class="font-display text-4xl text-garnet leading-none">17.0</span>
+                  </div>
+                </div>
+              </div>
+              <p id="ringDiameterText" class="text-xs text-mist/75 mt-4 border-t border-white/10 pt-3 w-full">
+                Внутренний диаметр: <strong class="text-limestone font-medium">17.2 мм</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-7">
+            <div>
+              <div class="flex items-baseline justify-between border-b border-white/15 pb-3">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-mist/75">Обхват пальца</span>
+                <span id="ringMmValue" class="font-display text-4xl sm:text-5xl text-limestone">54 мм</span>
+              </div>
+              <p class="text-sm text-mist/85 mt-4 leading-relaxed font-light">
+                Ваш рекомендованный российский размер кольца: <strong id="ringSizeInline" class="text-garnet font-semibold">17.0</strong>.
+                Для широких колец (от 5 мм) советуем выбирать на <strong class="text-limestone font-medium">+0.5 размера</strong> больше.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <input
+                id="ringSlider"
+                type="range"
+                min="49"
+                max="62"
+                step="1"
+                value="54"
+                aria-label="Обхват пальца в миллиметрах"
+                class="atelier-range"
+              />
+              <div class="flex justify-between text-[11px] uppercase tracking-[0.12em] text-mist/70">
+                <span>49 мм (15.5)</span>
+                <span>55 мм (17.5)</span>
+                <span>62 мм (20.0)</span>
+              </div>
+            </div>
+
+            <div class="border-l-2 border-white/30 pl-4 py-1 text-xs text-mist/80 leading-relaxed space-y-1 font-light">
+              <p class="text-limestone uppercase tracking-[0.16em] text-[10px] font-medium">Как измерить палец ниткой дома:</p>
+              <p>
+                1. Оберните нетянущуюся нить или полоску бумаги вокруг основания пальца.<br />
+                2. Отметьте стык и измерьте длину отрезка по линейке в миллиметрах.<br />
+                3. Измеряйте вечером при комнатной температуре.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. МАСТЕРСТВО И УХОД (СТРОГАЯ 3-КОЛОНОЧНАЯ СЕТКА НА ОБСИДИАНЕ)
+    ===================================================================== -->
+    <section id="care" class="bg-midnight text-limestone py-20 sm:py-24 px-4 sm:px-8 border-t border-white/10 scroll-mt-16">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 reveal">
+          <span class="editorial-index text-mist/75">05 / Мастерство и уход</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-white/15 reveal">
+          <div class="md:pr-10 space-y-3">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-garnet">01 · Минералы</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-limestone">Натуральные кристаллы</h3>
+            <p class="text-xs sm:text-sm text-mist/80 leading-relaxed font-light">
+              Отбираем каждый камень вручную за природную глубину и живую иризацию. Берегите кристаллы от парфюма, бытовой химии и резких перепадов температур.
+            </p>
+          </div>
+
+          <div class="md:px-10 space-y-3">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-garnet">02 · Металл</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-limestone">Серебро 925 и позолота</h3>
+            <p class="text-xs sm:text-sm text-mist/80 leading-relaxed font-light">
+              Гипоаллергенное серебро 925 пробы и стойкое золочение 18К. К каждому заказу прилагается мягкая полировочная салфетка для бережного ухода.
+            </p>
+          </div>
+
+          <div class="md:pl-10 space-y-3">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-garnet">03 · Подача</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-limestone">Подарочная шкатулка</h3>
+            <p class="text-xs sm:text-sm text-mist/80 leading-relaxed font-light">
+              Бархатный мешочек, матовая шкатулка с лентой и именная карточка с описанием вашего минерала — готово к вручению сразу из рук курьера.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       7. ФУТЕР (ТОНКАЯ РЕДАКЦИОННАЯ ПОЛОСА С ВЕРТИКАЛЬНЫМИ РАЗДЕЛИТЕЛЯМИ)
+  ======================================================================= -->
+  <footer class="bg-[#07090D] text-mist border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
+        <a href="#hero" class="font-serif text-lg tracking-[0.18em] text-limestone uppercase">
+          LUMA &amp; STONE
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-mist/80">
+          <span>Мастерская-концепт</span>
+          <span class="text-white/20">|</span>
+          <a href="#hero" class="hover:text-limestone transition-colors">@lumajewels_demo</a>
+          <span class="text-white/20">|</span>
+          <a href="#hero" class="hover:text-limestone transition-colors">Telegram</a>
+          <span class="text-white/20">|</span>
+          <a href="#hero" class="hover:text-limestone transition-colors">Instagram</a>
+          <span class="text-white/20">|</span>
+          <span>Доставка по миру</span>
+        </div>
+
+        <span class="text-[10px] uppercase tracking-[0.2em] text-mist/60">© 2026</span>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-mist/60 text-center sm:text-left font-light">
+        <p>Сделано вручную. Создано сиять каждый день.</p>
+        <p>Дизайн-концепт. Все товары и цены вымышлены. <strong class="text-limestone font-medium">Design by LovelyLook</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       8. ВЫДВИЖНАЯ ПАНЕЛЬ «ВАША ШКАТУЛКА» (КОРЗИНА)
+  ======================================================================= -->
+  <div id="cartBackdrop" class="overlay-fade fixed inset-0 bg-black/75 backdrop-blur-xs z-50"></div>
+  <aside
+    id="cartDrawer"
+    aria-label="Ваша шкатулка"
+    class="drawer-slide fixed top-0 right-0 bottom-0 w-full max-w-md z-50 flex flex-col bg-midnight border-l border-white/15 shadow-2xl"
+  >
+    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-garnet block">Выбранные украшения</span>
+        <h2 class="font-serif text-3xl uppercase tracking-wide text-limestone leading-none mt-1.5">Ваша шкатулка</h2>
+      </div>
+      <button
+        id="closeCartBtn"
+        aria-label="Закрыть шкатулку"
+        class="w-9 h-9 btn-outline-light flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+      <div id="cartItemsList" class="space-y-3"></div>
+
+      <div class="pt-5 border-t border-white/10 space-y-2.5">
+        <p class="text-[10px] uppercase tracking-[0.22em] text-mist">Упаковка</p>
+        <div class="grid grid-cols-1 gap-2">
+          <label class="flex items-center justify-between p-3.5 bg-ink border border-white/10 cursor-pointer hover:border-white/30 transition-colors">
+            <span class="flex items-center gap-2.5 text-xs text-limestone font-light">
+              <input type="radio" name="packaging" value="basic" checked class="accent-[#A81B36]" />
+              <span>Базовая (бархатный мешочек)</span>
+            </span>
+            <span class="text-xs text-mist">Бесплатно</span>
+          </label>
+          <label class="flex items-center justify-between p-3.5 bg-ink border border-white/10 cursor-pointer hover:border-white/30 transition-colors">
+            <span class="flex items-center gap-2.5 text-xs text-limestone font-light">
+              <input type="radio" name="packaging" value="gift" class="accent-[#A81B36]" />
+              <span>Подарочная с открыткой и лентой</span>
+            </span>
+            <span class="text-xs text-limestone font-medium">+ 450 ₽</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label for="customerNameInput" class="block text-[10px] uppercase tracking-[0.22em] text-mist">Ваше имя</label>
+        <input
+          id="customerNameInput"
+          type="text"
+          placeholder="Например, Алиса"
+          class="w-full px-4 py-3 bg-ink border border-white/15 focus:border-garnet focus:outline-none text-xs text-limestone placeholder:text-mist/45"
+        />
+      </div>
+    </div>
+
+    <div class="p-6 border-t border-white/10 bg-[#07090D] space-y-4">
+      <div class="flex items-baseline justify-between">
+        <span class="text-[10px] uppercase tracking-[0.22em] text-mist">Итого</span>
+        <span id="cartTotalPrice" class="font-serif text-4xl text-limestone">0 ₽</span>
+      </div>
+      <button
+        id="checkoutBtn"
+        type="button"
+        class="w-full py-3.5 px-6 btn-garnet text-[11px] uppercase tracking-[0.2em] font-medium cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+      >
+        Оформить заказ
+      </button>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       МОДАЛЬНОЕ ОКНО ДЕМО-ЗАКАЗА (ПОРТФОЛИО LOVELYLOOK — ТЁМНОЕ АТЕЛЬЕ)
+  ======================================================================= -->
+  <div id="demoModalBackdrop" class="overlay-fade fixed inset-0 bg-black/80 backdrop-blur-xs z-[60]"></div>
+  <div id="demoModal" class="modal-pop fixed inset-0 z-[61] flex items-center justify-center p-4">
+    <div class="bg-ink text-limestone border border-white/15 shadow-2xl max-w-lg w-full p-7 sm:p-10 relative">
+      <button
+        id="closeDemoModalBtn"
+        aria-label="Закрыть окно"
+        class="absolute top-5 right-5 z-20 w-8 h-8 btn-outline-light flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="relative z-10">
+        <span class="text-[10px] uppercase tracking-[0.22em] text-garnet block mb-3">
+          Демо-концепт · Портфолио LovelyLook
+        </span>
+
+        <h3 class="display-editorial text-3xl sm:text-4xl text-limestone">
+          Заказ в демо-режиме
+        </h3>
+
+        <p id="demoModalMessage" class="text-sm text-mist/85 leading-relaxed mt-4 font-light"></p>
+
+        <div id="brandInquiryBox" class="hidden mt-6 pt-5 border-t border-white/15 space-y-3">
+          <p class="text-xs text-limestone font-light">
+            Оставьте ваш Telegram или контакт — дизайнер <strong class="font-medium">LovelyLook</strong> свяжется с вами для обсуждения проекта:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="brandContactInput"
+              type="text"
+              placeholder="@username или телефон"
+              class="flex-1 min-w-0 px-4 py-2.5 bg-midnight border border-white/20 focus:border-garnet focus:outline-none text-xs text-limestone placeholder:text-mist/45"
+            />
+            <button
+              id="sendBrandInquiryBtn"
+              type="button"
+              class="px-5 py-2.5 btn-garnet text-[10px] uppercase tracking-[0.2em] font-medium cursor-pointer shrink-0"
+            >
+              Отправить
+            </button>
+          </div>
+          <p id="brandInquirySuccess" class="hidden text-xs text-garnet font-medium">
+            Спасибо! Запрос сохранён в демо-интерфейсе.
+          </p>
+        </div>
+
+        <div class="mt-7">
+          <button
+            id="wantSiteBtn"
+            type="button"
+            class="w-full py-3.5 px-5 btn-garnet text-[11px] uppercase tracking-[0.2em] font-medium cursor-pointer"
+          >
+            Хочу такой сайт для своего бренда
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Минималистичный тост -->
+  <div
+    id="toastEl"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-6 py-3 bg-midnight border border-garnet/70 text-[10px] uppercase tracking-[0.2em] text-limestone opacity-0 translate-y-3 pointer-events-none transition-all duration-300 shadow-2xl"
+  ></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: ПОЛНЫЙ ИНТЕРАКТИВ (АУРА, КАТАЛОГ, ГИД, ШКАТУЛКА, МОДАЛКА)
+  ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. ДАННЫЕ КАТАЛОГА И МИНЕРАЛОВ
+      // =====================================================================
+      const PRODUCTS = [
+        {
+          id: 'dewdrop-ring',
+          num: 'NO. 01',
+          name: 'Кольцо Dewdrop',
+          category: 'ring',
+          inStock: true,
+          statusText: 'В наличии',
+          material: 'Серебро 925 · Аметист',
+          price: 4800,
+          image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85',
+        },
+        {
+          id: 'moonmilk-pendant',
+          num: 'NO. 02',
+          name: 'Кулон Moonmilk',
+          category: 'pendant',
+          inStock: true,
+          statusText: 'В наличии',
+          material: 'Серебро 925 · Лунный камень',
+          price: 6200,
+          image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85',
+        },
+        {
+          id: 'petal-glow-earrings',
+          num: 'NO. 03',
+          name: 'Серьги Petal Glow',
+          category: 'earrings',
+          inStock: true,
+          statusText: 'В наличии',
+          material: 'Позолота 18К · Розовый кварц',
+          price: 5400,
+          image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85',
+        },
+        {
+          id: 'aura-choker',
+          num: 'NO. 04',
+          name: 'Чокер Aura',
+          category: 'pendant',
+          inStock: false,
+          statusText: 'Под заказ 3 дня',
+          material: 'Серебро 925 · Цитрин',
+          price: 7600,
+          image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85',
+        },
+        {
+          id: 'mist-ring',
+          num: 'NO. 05',
+          name: 'Кольцо Mist',
+          category: 'ring',
+          inStock: true,
+          statusText: 'В наличии',
+          material: 'Серебро 925 · Горный хрусталь',
+          price: 3900,
+          image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=85',
+        },
+        {
+          id: 'quartz-pendant',
+          num: 'NO. 06',
+          name: 'Подвеска Quartz',
+          category: 'pendant',
+          inStock: false,
+          statusText: 'Под заказ 3 дня',
+          material: 'Позолота 18К · Необработанный кварц',
+          price: 8900,
+          image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85',
+        },
+      ];
+
+      const MINERALS = [
+        {
+          id: 'amethyst',
+          num: '01',
+          name: 'Аметист',
+          color: '#9B7EDE',
+          origin: 'Минас-Жерайс, Бразилия',
+          energy: 'Камень ясности и внутренней тишины. Глубокий фиалковый кристалл смягчает ритм дня и помогает сохранять фокус на главном.',
+          recommendedId: 'dewdrop-ring',
+        },
+        {
+          id: 'rose-quartz',
+          num: '02',
+          name: 'Розовый кварц',
+          color: '#E598A8',
+          origin: 'Мадагаскар',
+          energy: 'Нежный полупрозрачный минерал тёплого света. Подчёркивает мягкость образа и дарит ощущение спокойной уверенности.',
+          recommendedId: 'petal-glow-earrings',
+        },
+        {
+          id: 'moonstone',
+          num: '03',
+          name: 'Лунный камень',
+          color: '#9FB8D6',
+          origin: 'Шри-Ланка',
+          energy: 'Минерал с живой голубоватой иризацией. Переливается при каждом движении, словно лунная дорожка на тёмной воде.',
+          recommendedId: 'moonmilk-pendant',
+        },
+        {
+          id: 'citrine',
+          num: '04',
+          name: 'Цитрин',
+          color: '#DFA64B',
+          origin: 'Урал / Бразилия',
+          energy: 'Тёплый медовый кристалл солнечной энергии. Добавляет образу благородное золотистое сияние и вдохновение.',
+          recommendedId: 'aura-choker',
+        },
+      ];
+
+      // =====================================================================
+      // 2. СОСТОЯНИЕ И DOM-ССЫЛКИ
+      // =====================================================================
+      let currentFilter = 'all';
+      let selectedMineralId = 'amethyst';
+      let cart = [];
+      let packagingType = 'basic';
+
+      const catalogGrid = document.getElementById('catalogGrid');
+      const mineralDropsGrid = document.getElementById('mineralDropsGrid');
+      const auraDetailBox = document.getElementById('auraDetailBox');
+      const auraHeroImg = document.getElementById('auraHeroImg');
+      const auraColorSwatch = document.getElementById('auraColorSwatch');
+      const auraOriginLabel = document.getElementById('auraOriginLabel');
+      const auraHeadline = document.getElementById('auraHeadline');
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const cartTotalPrice = document.getElementById('cartTotalPrice');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const cartItemsList = document.getElementById('cartItemsList');
+      const toastEl = document.getElementById('toastEl');
+
+      const formatRub = (amount) => `${Number(amount).toLocaleString('ru-RU')} ₽`;
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+
+      // =====================================================================
+      // 3. ИНТЕРАКТИВ №1 — «АУРА МИНЕРАЛОВ»
+      // =====================================================================
+      function renderMineralDrops() {
+        mineralDropsGrid.innerHTML = MINERALS.map((m) => {
+          const isActive = m.id === selectedMineralId;
+          return `
+            <button
+              type="button"
+              data-mineral-id="${m.id}"
+              class="mineral-btn inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                isActive ? 'text-limestone font-medium' : 'text-mist/55 hover:text-limestone'
+              }"
+            >
+              <span
+                class="w-2 h-2 rounded-full transition-transform ${isActive ? 'scale-125' : 'opacity-60'}"
+                style="background: ${m.color};"
+              ></span>
+              <span>${m.num} ${m.name}</span>
+            </button>
+          `;
+        }).join('<span class="text-white/20 text-[10px]">—</span>');
+
+        mineralDropsGrid.querySelectorAll('.mineral-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.mineralId === selectedMineralId) return;
+            selectedMineralId = btn.dataset.mineralId;
+            renderMineralDrops();
+            renderAuraDetail(true);
+          });
+        });
+      }
+
+      function renderAuraDetail(animate = false) {
+        const mineral = MINERALS.find((m) => m.id === selectedMineralId) || MINERALS[0];
+        const rec = PRODUCTS.find((p) => p.id === mineral.recommendedId) || PRODUCTS[0];
+
+        const draw = () => {
+          auraHeroImg.src = rec.image;
+          auraHeroImg.alt = `${rec.name} — ${mineral.name}`;
+          auraColorSwatch.style.background = mineral.color;
+          auraOriginLabel.textContent = mineral.origin;
+          auraHeadline.style.color = mineral.color;
+
+          auraDetailBox.innerHTML = `
+            <div class="space-y-4">
+              <p class="text-sm sm:text-base text-mist/85 leading-relaxed font-light">
+                ${mineral.energy}
+              </p>
+
+              <div class="p-5 bg-ink border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.22em] text-mist/70 block">
+                    Рекомендованное украшение
+                  </span>
+                  <p class="font-display text-2xl text-limestone mt-1">${rec.name}</p>
+                  <p class="text-xs text-mist/75 mt-0.5 font-light">
+                    ${rec.material} · <strong class="text-limestone font-medium">${formatRub(rec.price)}</strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="auraAddRecBtn"
+                  class="px-6 py-3 btn-outline-light text-[10px] uppercase tracking-[0.2em] font-medium shrink-0 cursor-pointer"
+                >
+                  В шкатулку →
+                </button>
+              </div>
+            </div>
+          `;
+
+          const addRecBtn = document.getElementById('auraAddRecBtn');
+          if (addRecBtn) {
+            addRecBtn.addEventListener('click', () => addToCart(rec.id));
+          }
+        };
+
+        if (animate) {
+          auraDetailBox.classList.add('is-swapping');
+          setTimeout(() => {
+            draw();
+            auraDetailBox.classList.remove('is-swapping');
+          }, 200);
+        } else {
+          draw();
+        }
+      }
+
+      // =====================================================================
+      // 4. КАТАЛОГ «THE DAILY RITUAL» (ТЁМНАЯ ГАЛЕРЕЙНАЯ ПОДАЧА)
+      // =====================================================================
+      function renderCatalog(animate = false) {
+        const list = PRODUCTS.filter((p) => {
+          if (currentFilter === 'all') return true;
+          if (currentFilter === 'instock') return p.inStock;
+          return p.category === currentFilter;
+        });
+
+        const draw = () => {
+          catalogGrid.innerHTML = list
+            .map((p) => `
+              <article class="group flex flex-col justify-between text-center">
+                <div>
+                  <div class="relative aspect-[4/5] overflow-hidden bg-midnight border border-white/10 mb-6">
+                    <img
+                      src="${p.image}"
+                      alt="${p.name}"
+                      onerror="this.src='https://placehold.co/600x750/11151D/F3EFE8?text=LUMA'"
+                      class="w-full h-full object-cover editorial-photo brightness-90 contrast-105"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-transparent pointer-events-none"></div>
+                    <span class="absolute top-3 left-3 px-3 py-1 bg-midnight/85 text-limestone border border-white/15 text-[9px] uppercase tracking-[0.2em]">
+                      ${p.statusText}
+                    </span>
+                  </div>
+
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-limestone font-medium">
+                    ${p.num} <span class="text-garnet mx-1">/</span> ${p.name}
+                  </p>
+                  <p class="font-serif italic text-base text-mist/80 mt-1.5">
+                    ${p.material}
+                  </p>
+                  <p class="font-display text-2xl text-limestone mt-2">
+                    ${formatRub(p.price)}
+                  </p>
+                </div>
+
+                <div class="mt-5">
+                  <button
+                    type="button"
+                    data-add-id="${p.id}"
+                    class="catalog-add-btn w-full max-w-[220px] py-2.5 px-5 btn-outline-light text-[10px] uppercase tracking-[0.22em] font-medium cursor-pointer"
+                  >
+                    В шкатулку →
+                  </button>
+                </div>
+              </article>
+            `)
+            .join('');
+
+          catalogGrid.querySelectorAll('.catalog-add-btn').forEach((btn) => {
+            btn.addEventListener('click', () => addToCart(btn.dataset.addId));
+          });
+        };
+
+        if (animate) {
+          catalogGrid.classList.add('is-swapping');
+          setTimeout(() => {
+            draw();
+            catalogGrid.classList.remove('is-swapping');
+          }, 200);
+        } else {
+          draw();
+        }
+      }
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((b) => {
+            b.className = 'filter-pill text-[11px] uppercase tracking-[0.2em] text-mist/65 hover:text-limestone pb-1.5 border-b border-transparent transition-all cursor-pointer';
+          });
+          btn.className = 'filter-pill active text-[11px] uppercase tracking-[0.2em] text-limestone font-medium border-b border-garnet pb-1.5 transition-all cursor-pointer';
+          renderCatalog(true);
+        });
+      });
+
+      // =====================================================================
+      // 5. ИНТЕРАКТИВ №2 — «УМНЫЙ ГИД ПО РАЗМЕРАМ»
+      // =====================================================================
+      const tabChainBtn = document.getElementById('tabChainBtn');
+      const tabRingBtn = document.getElementById('tabRingBtn');
+      const panelChain = document.getElementById('panelChain');
+      const panelRing = document.getElementById('panelRing');
+
+      tabChainBtn.addEventListener('click', () => {
+        tabChainBtn.className = 'px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium bg-limestone text-midnight transition-all cursor-pointer';
+        tabRingBtn.className = 'px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-normal bg-transparent text-limestone hover:bg-white/5 transition-all cursor-pointer';
+        panelChain.classList.remove('hidden');
+        panelChain.classList.add('grid');
+        panelRing.classList.add('hidden');
+        panelRing.classList.remove('grid');
+      });
+
+      tabRingBtn.addEventListener('click', () => {
+        tabRingBtn.className = 'px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium bg-limestone text-midnight transition-all cursor-pointer';
+        tabChainBtn.className = 'px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-normal bg-transparent text-limestone hover:bg-white/5 transition-all cursor-pointer';
+        panelRing.classList.remove('hidden');
+        panelRing.classList.add('grid');
+        panelChain.classList.add('hidden');
+        panelChain.classList.remove('grid');
+      });
+
+      const CHAIN_PRESETS = [
+        { cm: 38, style: 'Чокер', subtitle: 'Чокер — деликатно у основания шеи', desc: 'Подчёркивает изящную линию шеи. Идеально для открытых плеч и первого яруса в многослойных сочетаниях.', path: 'M100 104 Q130 132 160 104', pendantY: 120 },
+        { cm: 42, style: 'На ключицах', subtitle: 'На ключицах — невесомый акцент', desc: 'Кулон ложится точно в ямочку между ключицами. Самый романтичный вариант для повседневного минимализма.', path: 'M99 108 Q130 154 161 108', pendantY: 135 },
+        { cm: 45, style: 'Классика', subtitle: 'Классика — изящно чуть ниже ключиц', desc: 'Универсальная длина, которая гармонично смотрится и с открытым вырезом, и поверх тонкого трикотажа.', path: 'M98 110 Q130 182 162 110', pendantY: 151 },
+        { cm: 50, style: 'Удлинённая', subtitle: 'Удлинённая — мягкая вертикаль', desc: 'Визуально вытягивает силуэт и раскрывает красоту крупных необработанных кристаллов на однотонной ткани.', path: 'M97 112 Q130 216 163 112', pendantY: 170 },
+        { cm: 55, style: 'Матинэ', subtitle: 'Удлинённая матинэ — вечерний акцент', desc: 'Эффектная свободная посадка ближе к центру груди. Прекрасно носится соло или в паре с коротким чокером.', path: 'M96 113 Q130 256 164 113', pendantY: 192 },
+      ];
+
+      const chainSlider = document.getElementById('chainSlider');
+      const svgChainPath = document.getElementById('svgChainPath');
+      const svgPendantGroup = document.getElementById('svgPendantGroup');
+      const chainVisualTag = document.getElementById('chainVisualTag');
+      const chainLengthValue = document.getElementById('chainLengthValue');
+      const chainStyleTitle = document.getElementById('chainStyleTitle');
+      const chainStyleDesc = document.getElementById('chainStyleDesc');
+
+      function updateChainGuide(idx) {
+        const p = CHAIN_PRESETS[idx] || CHAIN_PRESETS[2];
+        svgChainPath.setAttribute('d', p.path);
+        svgPendantGroup.setAttribute('transform', `translate(130, ${p.pendantY})`);
+        chainVisualTag.textContent = `${p.style} · ${p.cm} см`;
+        chainLengthValue.textContent = `${p.cm} см`;
+        chainStyleTitle.textContent = p.subtitle;
+        chainStyleDesc.textContent = p.desc;
+      }
+
+      chainSlider.addEventListener('input', (e) => updateChainGuide(Number(e.target.value)));
+      document.querySelectorAll('.chain-mark').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.chainIdx);
+          chainSlider.value = String(idx);
+          updateChainGuide(idx);
+        });
+      });
+
+      const ringSlider = document.getElementById('ringSlider');
+      const ringMmValue = document.getElementById('ringMmValue');
+      const ringSizeBig = document.getElementById('ringSizeBig');
+      const ringSizeInline = document.getElementById('ringSizeInline');
+      const ringDiameterText = document.getElementById('ringDiameterText');
+      const ringPreviewCircle = document.getElementById('ringPreviewCircle');
+
+      function updateRingGuide(mm) {
+        const diameter = mm / Math.PI;
+        const ruSize = Math.min(20, Math.max(15.5, Math.round(diameter * 2) / 2));
+        const formattedSize = ruSize.toFixed(1);
+
+        ringMmValue.textContent = `${mm} мм`;
+        ringSizeBig.textContent = formattedSize;
+        ringSizeInline.textContent = formattedSize;
+        ringDiameterText.innerHTML = `Внутренний диаметр: <strong class="text-limestone font-medium">${diameter.toFixed(1)} мм</strong>`;
+
+        const px = 92 + (mm - 49) * 3.2;
+        ringPreviewCircle.style.width = `${px}px`;
+        ringPreviewCircle.style.height = `${px}px`;
+      }
+
+      ringSlider.addEventListener('input', (e) => updateRingGuide(Number(e.target.value)));
+
+      // =====================================================================
+      // 6. ШКАТУЛКА (КОРЗИНА) И МОДАЛКА ДЕМО-ЗАКАЗА LOVELYLOOK
+      // =====================================================================
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      const openCartBtn = document.getElementById('openCartBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+
+      function openCart() {
+        cartBackdrop.classList.add('is-open');
+        cartDrawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        cartBackdrop.classList.remove('is-open');
+        cartDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openCartBtn.addEventListener('click', openCart);
+      closeCartBtn.addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      function addToCart(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        const existing = cart.find((item) => item.id === productId);
+        if (existing) existing.qty += 1;
+        else cart.push({ id: productId, qty: 1 });
+
+        updateCartUI();
+        showToast(`«${product.name}» добавлено в шкатулку`);
+      }
+
+      function changeQty(productId, delta) {
+        cart = cart
+          .map((item) => (item.id === productId ? { ...item, qty: item.qty + delta } : item))
+          .filter((item) => item.qty > 0);
+        updateCartUI();
+      }
+
+      function getCartTotal() {
+        const itemsSum = cart.reduce((sum, item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        const packSum = cart.length > 0 && packagingType === 'gift' ? 450 : 0;
+        return itemsSum + packSum;
+      }
+
+      function updateCartUI() {
+        const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+        cartCountBadge.textContent = String(totalQty);
+        cartTotalPrice.textContent = formatRub(getCartTotal());
+        checkoutBtn.disabled = cart.length === 0;
+
+        if (cart.length === 0) {
+          cartItemsList.innerHTML = `
+            <div class="p-7 bg-ink border border-white/10 text-center space-y-2">
+              <p class="font-serif text-2xl text-limestone">Шкатулка пока пуста</p>
+              <p class="text-xs text-mist/75 font-light">Выберите украшение из коллекции или блока «Аура минералов».</p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsList.innerHTML = cart
+          .map((item) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            if (!p) return '';
+            return `
+              <div class="flex items-center gap-3.5 p-3 bg-ink border border-white/10">
+                <img
+                  src="${p.image}"
+                  alt="${p.name}"
+                  onerror="this.src='https://placehold.co/120x120/12151C/F3EFE8?text=LUMA'"
+                  class="w-16 h-16 object-cover border border-white/10 shrink-0"
+                />
+                <div class="flex-1 min-w-0">
+                  <p class="font-serif text-xl text-limestone leading-none truncate">${p.name}</p>
+                  <p class="text-[11px] text-mist/75 mt-1 truncate font-light">${p.material}</p>
+                  <p class="text-xs text-limestone mt-1.5">${formatRub(p.price * item.qty)}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-qty-id="${p.id}" data-delta="-1" class="qty-btn w-7 h-7 border border-white/20 hover:border-white text-limestone flex items-center justify-center cursor-pointer">−</button>
+                  <span class="text-xs text-limestone w-4 text-center">${item.qty}</span>
+                  <button type="button" data-qty-id="${p.id}" data-delta="1" class="qty-btn w-7 h-7 border border-white/20 hover:border-white text-limestone flex items-center justify-center cursor-pointer">+</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        cartItemsList.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => changeQty(btn.dataset.qtyId, Number(btn.dataset.delta)));
+        });
+      }
+
+      document.querySelectorAll('input[name="packaging"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          packagingType = e.target.value;
+          updateCartUI();
+        });
+      });
+
+      // Демо-модалка LovelyLook
+      const demoModal = document.getElementById('demoModal');
+      const demoModalBackdrop = document.getElementById('demoModalBackdrop');
+      const closeDemoModalBtn = document.getElementById('closeDemoModalBtn');
+      const demoModalMessage = document.getElementById('demoModalMessage');
+      const wantSiteBtn = document.getElementById('wantSiteBtn');
+      const brandInquiryBox = document.getElementById('brandInquiryBox');
+      const sendBrandInquiryBtn = document.getElementById('sendBrandInquiryBtn');
+      const brandInquirySuccess = document.getElementById('brandInquirySuccess');
+
+      function openDemoModal() {
+        const nameVal = document.getElementById('customerNameInput').value.trim();
+        const itemsSummary = cart
+          .map((item) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            return p ? `${p.name} × ${item.qty}` : '';
+          })
+          .filter(Boolean)
+          .join(', ');
+        const packLabel = packagingType === 'gift' ? ' + подарочная упаковка' : '';
+        const totalFormatted = formatRub(getCartTotal());
+        const greeting = nameVal ? `${nameVal}, это` : 'Это';
+
+        demoModalMessage.textContent = `${greeting} демонстрационный сайт из портфолио LovelyLook. В реальном магазине ваш заказ (${itemsSummary}${packLabel} на сумму ${totalFormatted}) сразу отправился бы мастеру в Telegram или WhatsApp.`;
+
+        brandInquiryBox.classList.add('hidden');
+        brandInquirySuccess.classList.add('hidden');
+        closeCart();
+        demoModalBackdrop.classList.add('is-open');
+        demoModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDemoModal() {
+        demoModalBackdrop.classList.remove('is-open');
+        demoModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      checkoutBtn.addEventListener('click', openDemoModal);
+      closeDemoModalBtn.addEventListener('click', closeDemoModal);
+      demoModalBackdrop.addEventListener('click', closeDemoModal);
+
+      wantSiteBtn.addEventListener('click', () => {
+        brandInquiryBox.classList.remove('hidden');
+        document.getElementById('brandContactInput').focus();
+      });
+
+      sendBrandInquiryBtn.addEventListener('click', () => {
+        const contact = document.getElementById('brandContactInput').value.trim();
+        if (!contact) {
+          showToast('Укажите контакт для связи');
+          return;
+        }
+        brandInquirySuccess.classList.remove('hidden');
+        document.getElementById('brandContactInput').value = '';
+        showToast('Запрос отправлен (демо)');
+      });
+
+      // =====================================================================
+      // 7. МОБИЛЬНОЕ МЕНЮ И SCROLL REVEAL
+      // =====================================================================
+      const mobileMenuOpenBtn = document.getElementById('mobileMenuOpenBtn');
+      const mobileMenuCloseBtn = document.getElementById('mobileMenuCloseBtn');
+      const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+      const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+
+      function openMobileMenu() {
+        mobileMenuBackdrop.classList.add('is-open');
+        mobileMenuPanel.classList.remove('-translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileMenu() {
+        mobileMenuBackdrop.classList.remove('is-open');
+        mobileMenuPanel.classList.add('-translate-x-full');
+        document.body.style.overflow = '';
+      }
+
+      mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
+      mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Инициализация
+      renderMineralDrops();
+      renderAuraDetail(false);
+      renderCatalog(false);
+      updateChainGuide(2);
+      updateRingGuide(54);
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
